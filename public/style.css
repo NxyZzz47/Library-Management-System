@@ -1,0 +1,168 @@
+
+:root {
+  --bg: #f7f7f7;
+  --text: #333;
+  --panel: #ffffff;
+  --primary: #4caf50;
+  --primary-hover: #3c9441;
+  --soft-border: #e3e3e3;
+  --shadow: 0 3px 10px rgba(0,0,0,0.06);
+  --radius: 10px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Prompt', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Navbar */
+.navbar {
+  background: var(--panel);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--soft-border);
+}
+
+.navbar h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.nav-links a {
+  text-decoration: none;
+  margin-left: 20px;
+  color: var(--text);
+  font-weight: 400;
+  transition: 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+/* Dashboard / Menu Buttons */
+.menu-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 25px;
+  padding: 50px 40px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.menu-card {
+  background: var(--panel);
+  padding: 30px 10px;
+  text-align: center;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text);
+  transition: 0.25s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  background: #e8f5e9;
+}
+
+.menu-card .icon {
+  font-size: 42px;
+  margin-bottom: 8px;
+}
+
+/* ปุ่ม */
+.btn {
+  display: inline-block;
+  background: var(--primary);
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  color: white;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 15px;
+}
+
+.btn:hover {
+  background: var(--primary-hover);
+}
+
+/* ตาราง */
+table {
+  width: 90%;
+  margin: 30px auto;
+  border-collapse: collapse;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+th, td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--soft-border);
+  text-align: left;
+}
+
+th {
+  background: #f0f0f0;
+  font-weight: 500;
+}
+
+tr:hover {
+  background: #f9f9f9;
+}
+
+/* ฟอร์ม */
+form {
+  max-width: 450px;
+  margin: 40px auto;
+  background: var(--panel);
+  padding: 25px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: 500;
+}
+
+input, select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--soft-border);
+  border-radius: var(--radius);
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+/* Header wrapper */
+.page-header {
+  display: flex;
+  justify-content: flex-end;
+  width: 90%;
+  margin: 20px auto 5px auto;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px 0;
+  margin-top: 40px;
+  color: #666;
+  font-size: 14px;
+}
+
+footer {
+  margin-top: auto;
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ผู้แต่ง</title>
+  <link rel="stylesheet" href="/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="navbar">
+  <h1>🧑‍🎨 ผู้แต่ง</h1>
+  <div class="nav-links">
+    <a href="/home">หน้าหลัก</a>
+    <a href="/logout">ออกจากระบบ</a>
+  </div>
+</div>
+
+<div class="page-header">
+  <a href="/authors/add" class="btn">➕ เพิ่มผู้แต่ง</a>
+</div>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>ชื่อผู้แต่ง</th>
+    <th>จำนวนหนังสือ</th>
+    <th>การจัดการ</th>
+  </tr>
+
+  <% authors.forEach(a => { %>
+    <tr>
+      <td><%= a.AuthorID %></td>
+      <td><%= a.AuthorName %></td>
+      <td><%= a.BookCount %></td>
+      <td>
+        <a href="/authors/books/<%= a.AuthorID %>">📚</a> |
+        <a href="/authors/edit/<%= a.AuthorID %>">✏️</a> |
+        <a href="/authors/delete/<%= a.AuthorID %>" onclick="return confirm('ยืนยันการลบ?')">🗑️</a>
+      </td>
+    </tr>
+  <% }) %>
+
+</table>
+
+</body>
+</html>

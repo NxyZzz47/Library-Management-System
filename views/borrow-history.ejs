@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ประวัติการยืม-คืนหนังสือ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h1>📜 ประวัติการยืม-คืนทั้งหมด</h1>
+  <div class="nav-links">
+    <a href="/home">หน้าหลัก</a>
+    <a href="/logout">ออกจากระบบ</a>
+  </div>
+</div>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>สมาชิก</th>
+    <th>หนังสือ</th>
+    <th>ยืม</th>
+    <th>คืน</th>
+  </tr>
+
+  <% history.forEach(h => { %>
+    <tr>
+      <td><%= h.TransactionID %></td>
+      <td><%= h.FullName %></td>
+      <td><%= h.BookName %> (Copy: <%= h.CopyID %>)</td>
+      <td><%= h.BorrowDate.toISOString().split('T')[0] %></td>
+      <td><%= h.ReturnDate ? h.ReturnDate.toISOString().split('T')[0] : "ยังไม่คืน" %></td>
+    </tr>
+  <% }) %>
+
+</table>
+
+</body>
+</html>

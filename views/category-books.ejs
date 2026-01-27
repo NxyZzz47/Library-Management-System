@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>หนังสือในหมวดหมู่ <%= category.CategoryName %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h1>📚 หนังสือในหมวดหมู่: <%= category.CategoryName %></h1>
+  <div class="nav-links">
+    <a href="/categories">ย้อนกลับ</a>
+  </div>
+</div>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>ชื่อหนังสือ</th>
+    <th>สำนักพิมพ์</th>
+    <th>ปีพิมพ์</th>
+  </tr>
+
+  <% books.forEach(b => { %>
+    <tr>
+      <td><%= b.BookID %></td>
+      <td><%= b.BookName %></td>
+      <td><%= b.Publisher %></td>
+      <td><%= b.PublishYear %></td>
+    </tr>
+  <% }) %>
+
+</table>
+
+</body>
+</html>

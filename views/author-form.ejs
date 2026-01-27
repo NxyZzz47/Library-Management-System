@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title><%= action === "add" ? "เพิ่มผู้แต่ง" : "แก้ไขผู้แต่ง" %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h1><%= action === "add" ? "➕ เพิ่มผู้แต่ง" : "✏️ แก้ไขผู้แต่ง" %></h1>
+  <div class="nav-links">
+    <a href="/authors">ย้อนกลับ</a>
+  </div>
+</div>
+
+<form method="POST">
+  <label>ชื่อผู้แต่ง</label>
+  <input type="text" name="AuthorName" value="<%= author.AuthorName || '' %>" required>
+  <button class="btn" type="submit">บันทึกข้อมูล</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ระบบยืม-คืนหนังสือ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h1>📖 ระบบยืม-คืนหนังสือ</h1>
+  <div class="nav-links">
+    <a href="/home">หน้าหลัก</a>
+    <a href="/logout">ออกจากระบบ</a>
+  </div>
+</div>
+
+<form method="POST" action="/borrow">
+  <label>เลือกสมาชิก</label>
+  <select name="MemberID" required>
+    <% members.forEach(m => { %>
+      <option value="<%= m.MemberID %>"><%= m.FullName %> (ID: <%= m.MemberID %>)</option>
+    <% }) %>
+  </select>
+
+  <label>เลือกหนังสือ (สำเนา)</label>
+  <select name="CopyID" required>
+    <% copies.forEach(c => { %>
+      <option value="<%= c.CopyID %>">
+        เล่ม: <%= c.CopyID %> - <%= c.BookName %> (สถานะ: <%= c.BookStatus %>)
+      </option>
+    <% }) %>
+  </select>
+
+  <label>วันที่ยืม</label>
+  <input type="date" name="BorrowDate" value="<%= new Date().toISOString().split('T')[0] %>" required>
+
+  <button class="btn" type="submit">บันทึกการยืม</button>
+</form>
+
+<hr>
+
+<h2 style="text-align:center;">📜 รายการที่ยังไม่คืน</h2>
+<table>
+  <tr>
+    <th>TransactionID</th>
+    <th>สมาชิก</th>
+    <th>หนังสือ</th>
+    <th>วันที่ยืม</th>
+    <th>การคืน</th>
+  </tr>
+
+  <% borrowList.forEach(b => { %>
+    <tr>
+      <td><%= b.TransactionID %></td>
+      <td><%= b.FullName %></td>
+      <td><%= b.BookName %> (Copy: <%= b.CopyID %>)</td>
+      <td><%= b.BorrowDate.toISOString().split('T')[0] %></td>
+      <td>
+        <a href="/borrow/return/<%= b.TransactionID %>" class="btn">✅ คืนหนังสือ</a>
+      </td>
+    </tr>
+  <% }) %>
+
+</table>
+
+</body>
+</html>

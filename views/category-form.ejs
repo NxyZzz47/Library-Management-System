@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title><%= action === "add" ? "เพิ่มหมวดหมู่" : "แก้ไขหมวดหมู่" %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h1><%= action === "add" ? "➕ เพิ่มหมวดหมู่" : "✏️ แก้ไขหมวดหมู่" %></h1>
+  <div class="nav-links">
+    <a href="/categories">ย้อนกลับ</a>
+  </div>
+</div>
+
+<form method="POST">
+  <label>ชื่อหมวดหมู่</label>
+  <input type="text" name="CategoryName" value="<%= category.CategoryName || '' %>" required>
+  
+  <button class="btn" type="submit">บันทึกข้อมูล</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title><%= action === "add" ? "เพิ่มสมาชิก" : "แก้ไขสมาชิก" %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h1><%= action === "add" ? "➕ เพิ่มสมาชิก" : "✏️ แก้ไขสมาชิก" %></h1>
+  <div class="nav-links">
+    <a href="/members">ย้อนกลับ</a>
+  </div>
+</div>
+
+<form method="POST">
+
+  <label>ชื่อ-นามสกุล</label>
+  <input type="text" name="FullName" value="<%= member.FullName || '' %>" required>
+
+  <label>ที่อยู่</label>
+  <input type="text" name="Address" value="<%= member.Address || '' %>" required>
+
+  <label>โทรศัพท์</label>
+  <input type="text" name="Phone" value="<%= member.Phone || '' %>" required>
+
+  <label>Email</label>
+  <input type="email" name="Email" value="<%= member.Email || '' %>" required>
+
+  <label>วันที่สมัคร</label>
+  <input type="date" name="RegisterDate" value="<%= member.RegisterDate ? member.RegisterDate.toISOString().split('T')[0] : '' %>" required>
+
+  <button class="btn" type="submit">บันทึกข้อมูล</button>
+</form>
+
+</body>
+</html>

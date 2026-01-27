@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>จัดการหนังสือ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <div class="navbar">
+    <h1>📚 จัดการหนังสือ</h1>
+    <div class="nav-links">
+      <a href="/home">หน้าหลัก</a>
+      <a href="/logout">ออกจากระบบ</a>
+    </div>
+  </div>
+
+  <div class="page-header">
+    <a href="/books/add" class="btn">➕ เพิ่มหนังสือ</a>
+  </div>
+
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>ชื่อหนังสือ</th>
+      <th>สำนักพิมพ์</th>
+      <th>ปีพิมพ์</th>
+      <th>หมวดหมู่</th>
+      <th>การจัดการ</th>
+    </tr>
+
+    <% books.forEach(book => { %>
+      <tr>
+        <td><%= book.BookID %></td>
+        <td><%= book.BookName %></td>
+        <td><%= book.Publisher %></td>
+        <td><%= book.PublishYear %></td>
+        <td><%= book.CategoryName %></td>
+        <td>
+          <a href="/books/edit/<%= book.BookID %>">✏️ แก้ไข</a> |
+          <a href="/books/delete/<%= book.BookID %>" onclick="return confirm('ยืนยันการลบ?')">🗑️ ลบ</a>
+        </td>
+      </tr>
+    <% }) %>
+
+  </table>
+
+</body>
+</html>

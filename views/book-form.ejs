@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title><%= action === "add" ? "เพิ่มหนังสือ" : "แก้ไขหนังสือ" %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <div class="navbar">
+    <h1><%= action === "add" ? "➕ เพิ่มหนังสือ" : "✏️ แก้ไขหนังสือ" %></h1>
+    <div class="nav-links">
+      <a href="/books">ย้อนกลับ</a>
+    </div>
+  </div>
+
+  <form method="POST">
+    <label>ชื่อหนังสือ</label>
+    <input type="text" name="BookName" value="<%= book.BookName || '' %>" required>
+
+    <label>สำนักพิมพ์</label>
+    <input type="text" name="Publisher" value="<%= book.Publisher || '' %>" required>
+
+    <label>ปีพิมพ์</label>
+    <input type="number" name="PublishYear" value="<%= book.PublishYear || '' %>" required>
+
+    <label>หมวดหมู่</label>
+    <select name="CategoryID" required>
+      <% categories.forEach(c => { %>
+        <option value="<%= c.CategoryID %>" <%= c.CategoryID === book.CategoryID ? "selected" : "" %>><%= c.CategoryName %></option>
+      <% }) %>
+    </select>
+
+    <button class="btn" type="submit">บันทึกข้อมูล</button>
+  </form>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>จัดการสมาชิก</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h1>👥 จัดการสมาชิก</h1>
+  <div class="nav-links">
+    <a href="/home">หน้าหลัก</a>
+    <a href="/logout">ออกจากระบบ</a>
+  </div>
+</div>
+
+<div class="page-header">
+  <a href="/members/add" class="btn">➕ เพิ่มสมาชิก</a>
+</div>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>ชื่อ-นามสกุล</th>
+    <th>เบอร์โทร</th>
+    <th>Email</th>
+    <th>วันที่สมัคร</th>
+    <th>การจัดการ</th>
+  </tr>
+
+  <% members.forEach(m => { %>
+    <tr>
+      <td><%= m.MemberID %></td>
+      <td><%= m.FullName %></td>
+      <td><%= m.Phone %></td>
+      <td><%= m.Email %></td>
+      <td><%= m.RegisterDate.toISOString().split('T')[0] %></td>
+      <td>
+        <a href="/members/edit/<%= m.MemberID %>">✏️</a> |
+        <a href="/members/delete/<%= m.MemberID %>" onclick="return confirm('ยืนยันการลบ?')">🗑️</a>
+      </td>
+    </tr>
+  <% }) %>
+
+</table>
+
+</body>
+</html>
