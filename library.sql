@@ -1,17 +1,26 @@
 -- =====================================================
--- สร้างฐานข้อมูล
+-- ระบบจัดการห้องสมุด: สร้างฐานข้อมูล + ข้อมูลตัวอย่าง
+-- รันซ้ำได้: ไฟล์นี้ลบตารางเดิมแล้วสร้างใหม่ (ข้อมูลเดิมจะหายทั้งหมด)
 -- =====================================================
 CREATE DATABASE IF NOT EXISTS librarydb
 CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 
 USE librarydb;
 
+DROP TABLE IF EXISTS BorrowTransaction;
+DROP TABLE IF EXISTS BookCopy;
+DROP TABLE IF EXISTS BookAuthor;
+DROP TABLE IF EXISTS Book;
+DROP TABLE IF EXISTS Author;
+DROP TABLE IF EXISTS Category;
+DROP TABLE IF EXISTS Member;
+
 -- =====================================================
--- ตาราง: บุคลากรสมาชิก
+-- ตาราง: สมาชิก
 -- =====================================================
 CREATE TABLE Member (
     MemberID INT AUTO_INCREMENT PRIMARY KEY,
-    FullName VARCHAR(100),
+    FullName VARCHAR(100) NOT NULL,
     Address VARCHAR(255),
     Phone VARCHAR(15),
     Email VARCHAR(100),
@@ -30,7 +39,7 @@ INSERT INTO Member (FullName, Address, Phone, Email, RegisterDate) VALUES
 -- =====================================================
 CREATE TABLE Category (
     CategoryID INT AUTO_INCREMENT PRIMARY KEY,
-    CategoryName VARCHAR(50)
+    CategoryName VARCHAR(50) NOT NULL
 );
 
 INSERT INTO Category (CategoryName) VALUES
@@ -41,11 +50,11 @@ INSERT INTO Category (CategoryName) VALUES
 ('ประวัติศาสตร์');
 
 -- =====================================================
--- ตาราง: หนังสือ
+-- ตาราง: หนังสือ (ลบหมวดหมู่แล้ว หนังสือยังอยู่ แต่ไม่มีหมวดหมู่)
 -- =====================================================
 CREATE TABLE Book (
     BookID INT AUTO_INCREMENT PRIMARY KEY,
-    BookName VARCHAR(100),
+    BookName VARCHAR(100) NOT NULL,
     Publisher VARCHAR(100),
     PublishYear YEAR,
     CategoryID INT,
@@ -65,7 +74,7 @@ INSERT INTO Book (BookName, Publisher, PublishYear, CategoryID) VALUES
 -- =====================================================
 CREATE TABLE Author (
     AuthorID INT AUTO_INCREMENT PRIMARY KEY,
-    AuthorName VARCHAR(100)
+    AuthorName VARCHAR(100) NOT NULL
 );
 
 INSERT INTO Author (AuthorName) VALUES
@@ -76,12 +85,13 @@ INSERT INTO Author (AuthorName) VALUES
 ('พิมพ์ชนก สุริยะชัย');
 
 -- =====================================================
--- ตาราง: ชื่อผู้แต่ง (ตารางเชื่อม หนังสือ ↔ ผู้แต่ง)
+-- ตาราง: หนังสือ ↔ ผู้แต่ง (หนึ่งเล่มมีได้หลายผู้แต่ง)
 -- =====================================================
 CREATE TABLE BookAuthor (
     BookAuthorID INT AUTO_INCREMENT PRIMARY KEY,
-    BookID INT,
-    AuthorID INT,
+    BookID INT NOT NULL,
+    AuthorID INT NOT NULL,
+    UNIQUE KEY uq_book_author (BookID, AuthorID),
     FOREIGN KEY (BookID) REFERENCES Book(BookID)
         ON UPDATE CASCADE ON DELETE CASCADE,
     FOREIGN KEY (AuthorID) REFERENCES Author(AuthorID)
@@ -98,20 +108,21 @@ INSERT INTO BookAuthor (BookID, AuthorID) VALUES
 (4, 2); -- หนังสือบริหารมีผู้ร่วมเขียน
 
 -- =====================================================
--- ตาราง: สำเนาหนังสือ
+-- ตาราง: สำเนาหนังสือ (BookStatus: 'ว่าง' / 'ถูกยืม')
 -- =====================================================
 CREATE TABLE BookCopy (
     CopyID INT AUTO_INCREMENT PRIMARY KEY,
-    BookID INT,
-    BookStatus VARCHAR(20),
+    BookID INT NOT NULL,
+    BookStatus VARCHAR(20) NOT NULL DEFAULT 'ว่าง',
     ShelfLocation VARCHAR(50),
     FOREIGN KEY (BookID) REFERENCES Book(BookID)
         ON UPDATE CASCADE ON DELETE CASCADE
 );
 
+-- สถานะตรงกับรายการยืมด้านล่าง: เล่มที่ยังไม่คืนคือสำเนา 6 เท่านั้น
 INSERT INTO BookCopy (BookID, BookStatus, ShelfLocation) VALUES
 (1, 'ว่าง', 'A1-01'),
-(1, 'ถูกยืม', 'A1-02'),
+(1, 'ว่าง', 'A1-02'),
 (2, 'ว่าง', 'B2-01'),
 (2, 'ว่าง', 'B2-02'),
 (3, 'ว่าง', 'C3-01'),
@@ -120,21 +131,23 @@ INSERT INTO BookCopy (BookID, BookStatus, ShelfLocation) VALUES
 
 -- =====================================================
 -- ตาราง: ประวัติการยืม - คืน
+-- RESTRICT: ลบสมาชิกหรือสำเนาที่มีประวัติไม่ได้ ประวัติจึงไม่หาย
 -- =====================================================
 CREATE TABLE BorrowTransaction (
     TransactionID INT AUTO_INCREMENT PRIMARY KEY,
-    MemberID INT,
-    CopyID INT,
-    BorrowDate DATE,
-    DueDate DATE,
+    MemberID INT NOT NULL,
+    CopyID INT NOT NULL,
+    BorrowDate DATE NOT NULL,
+    DueDate DATE NOT NULL,
     ReturnDate DATE,
-    Fine DECIMAL(6,2),
+    Fine DECIMAL(8,2) NOT NULL DEFAULT 0,
     FOREIGN KEY (MemberID) REFERENCES Member(MemberID)
-        ON UPDATE CASCADE ON DELETE CASCADE,
+        ON UPDATE CASCADE ON DELETE RESTRICT,
     FOREIGN KEY (CopyID) REFERENCES BookCopy(CopyID)
-        ON UPDATE CASCADE ON DELETE CASCADE
+        ON UPDATE CASCADE ON DELETE RESTRICT
 );
 
+-- ค่าปรับวันละ 5 บาท (FINE_PER_DAY ใน .env)
 INSERT INTO BorrowTransaction (MemberID, CopyID, BorrowDate, DueDate, ReturnDate, Fine) VALUES
 (1, 2, '2023-05-01', '2023-05-15', '2023-05-14', 0.00),
 (2, 4, '2023-06-10', '2023-06-20', '2023-06-25', 25.00),
