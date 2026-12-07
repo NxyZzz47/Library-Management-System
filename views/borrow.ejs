@@ -1,69 +1,67 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-  <meta charset="UTF-8">
-  <title>ระบบยืม-คืนหนังสือ</title>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
-</head>
-<body>
-
-<div class="navbar">
-  <h1>📖 ระบบยืม-คืนหนังสือ</h1>
-  <div class="nav-links">
-    <a href="/home">หน้าหลัก</a>
-    <a href="/logout">ออกจากระบบ</a>
-  </div>
-</div>
+<%- include('partials/header', { title: 'ระบบยืม-คืนหนังสือ', heading: '📖 ระบบยืม-คืนหนังสือ' }) %>
 
 <form method="POST" action="/borrow">
-  <label>เลือกสมาชิก</label>
-  <select name="MemberID" required>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <%- include('partials/errors') %>
+
+  <label for="MemberID">เลือกสมาชิก</label>
+  <select id="MemberID" name="MemberID" required>
+    <option value="">-- เลือกสมาชิก --</option>
     <% members.forEach(m => { %>
-      <option value="<%= m.MemberID %>"><%= m.FullName %> (ID: <%= m.MemberID %>)</option>
+      <option value="<%= m.MemberID %>" <%= m.MemberID === values.MemberID ? 'selected' : '' %>><%= m.FullName %> (ID: <%= m.MemberID %>)</option>
     <% }) %>
   </select>
 
-  <label>เลือกหนังสือ (สำเนา)</label>
-  <select name="CopyID" required>
+  <label for="CopyID">เลือกหนังสือ (เฉพาะเล่มที่ว่าง)</label>
+  <select id="CopyID" name="CopyID" required>
+    <option value="">-- เลือกหนังสือ --</option>
     <% copies.forEach(c => { %>
-      <option value="<%= c.CopyID %>">
-        เล่ม: <%= c.CopyID %> - <%= c.BookName %> (สถานะ: <%= c.BookStatus %>)
+      <option value="<%= c.CopyID %>" <%= c.CopyID === values.CopyID ? 'selected' : '' %>>
+        <%= c.BookName %> · สำเนา <%= c.CopyID %><%= c.ShelfLocation ? ` · ชั้น ${c.ShelfLocation}` : '' %>
       </option>
     <% }) %>
   </select>
+  <% if (!copies.length) { %><p class="muted">ไม่มีหนังสือว่างให้ยืม</p><% } %>
 
-  <label>วันที่ยืม</label>
-  <input type="date" name="BorrowDate" value="<%= new Date().toISOString().split('T')[0] %>" required>
+  <label for="BorrowDate">วันที่ยืม</label>
+  <input id="BorrowDate" type="date" name="BorrowDate" value="<%= values.BorrowDate %>" required>
 
+  <label for="DueDate">วันครบกำหนดคืน</label>
+  <input id="DueDate" type="date" name="DueDate" value="<%= values.DueDate %>" required>
+
+  <p class="muted">คืนช้าปรับวันละ <%= finePerDay %> บาท</p>
   <button class="btn" type="submit">บันทึกการยืม</button>
 </form>
 
-<hr>
-
-<h2 style="text-align:center;">📜 รายการที่ยังไม่คืน</h2>
+<h2 class="section-title">📜 รายการที่ยังไม่คืน</h2>
 <table>
   <tr>
-    <th>TransactionID</th>
+    <th>เลขที่</th>
     <th>สมาชิก</th>
     <th>หนังสือ</th>
     <th>วันที่ยืม</th>
+    <th>ครบกำหนด</th>
+    <th>สถานะ</th>
     <th>การคืน</th>
   </tr>
-
-  <% borrowList.forEach(b => { %>
-    <tr>
+  <% loans.forEach(b => { %>
+    <tr class="<%= b.daysLate > 0 ? 'overdue' : '' %>">
       <td><%= b.TransactionID %></td>
       <td><%= b.FullName %></td>
-      <td><%= b.BookName %> (Copy: <%= b.CopyID %>)</td>
-      <td><%= b.BorrowDate.toISOString().split('T')[0] %></td>
+      <td><%= b.BookName %> (สำเนา <%= b.CopyID %>)</td>
+      <td><%= b.BorrowDate %></td>
+      <td><%= b.DueDate %></td>
       <td>
-        <a href="/borrow/return/<%= b.TransactionID %>" class="btn">✅ คืนหนังสือ</a>
+        <% if (b.daysLate > 0) { %>
+          <span class="badge badge-warn">เกิน <%= b.daysLate %> วัน · ปรับ <%= b.fineSoFar %> บาท</span>
+        <% } else { %><span class="badge badge-ok">ยังไม่เกินกำหนด</span><% } %>
+      </td>
+      <td>
+        <%- include('partials/post-button', { action: `/borrow/return/${b.TransactionID}`, label: '✅ คืนหนังสือ', buttonClass: 'btn', confirmText: `ยืนยันการคืน "${b.BookName}"?` }) %>
       </td>
     </tr>
   <% }) %>
-
+  <% if (!loans.length) { %><tr><td colspan="7" class="muted">ไม่มีรายการค้างคืน</td></tr><% } %>
 </table>
 
-</body>
-</html>
+<%- include('partials/footer') %>

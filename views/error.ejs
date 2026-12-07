@@ -1,0 +1,6 @@
+<%- include('partials/header', { title }) %>
+<div class="panel">
+  <p><%= message %></p>
+  <p><a class="btn" href="<%= user ? '/home' : '/' %>">กลับหน้าหลัก</a></p>
+</div>
+<%- include('partials/footer') %>

@@ -1,39 +1,41 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-  <meta charset="UTF-8">
-  <title><%= action === "add" ? "เพิ่มหนังสือ" : "แก้ไขหนังสือ" %></title>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
-</head>
-<body>
+<% const isAdd = action === 'add'; %>
+<%- include('partials/header', { title: isAdd ? 'เพิ่มหนังสือ' : 'แก้ไขหนังสือ', heading: isAdd ? '➕ เพิ่มหนังสือ' : '✏️ แก้ไขหนังสือ', back: '/books' }) %>
 
-  <div class="navbar">
-    <h1><%= action === "add" ? "➕ เพิ่มหนังสือ" : "✏️ แก้ไขหนังสือ" %></h1>
-    <div class="nav-links">
-      <a href="/books">ย้อนกลับ</a>
-    </div>
+<form method="POST" action="<%= isAdd ? '/books/add' : `/books/edit/${book.BookID}` %>">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <%- include('partials/errors') %>
+
+  <label for="BookName">ชื่อหนังสือ</label>
+  <input id="BookName" type="text" name="BookName" maxlength="100" value="<%= book.BookName || '' %>" required>
+
+  <label for="Publisher">สำนักพิมพ์</label>
+  <input id="Publisher" type="text" name="Publisher" maxlength="100" value="<%= book.Publisher || '' %>" required>
+
+  <label for="PublishYear">ปีพิมพ์ <small class="muted">(ค.ศ. หรือ พ.ศ. ก็ได้)</small></label>
+  <input id="PublishYear" type="number" name="PublishYear" min="1901" max="2698" value="<%= book.PublishYear || '' %>" required>
+
+  <label for="CategoryID">หมวดหมู่</label>
+  <select id="CategoryID" name="CategoryID" required>
+    <option value="">-- เลือกหมวดหมู่ --</option>
+    <% categories.forEach(c => { %>
+      <option value="<%= c.CategoryID %>" <%= c.CategoryID === Number(book.CategoryID) ? 'selected' : '' %>><%= c.CategoryName %></option>
+    <% }) %>
+  </select>
+
+  <label>ผู้แต่ง</label>
+  <div class="checkbox-list">
+    <% authors.forEach(a => { %>
+      <label class="checkbox"><input type="checkbox" name="AuthorIDs" value="<%= a.AuthorID %>" <%= selectedAuthors.includes(a.AuthorID) ? 'checked' : '' %>> <%= a.AuthorName %></label>
+    <% }) %>
+    <% if (!authors.length) { %><span class="muted">ยังไม่มีผู้แต่ง — <a href="/authors/add">เพิ่มผู้แต่ง</a></span><% } %>
   </div>
 
-  <form method="POST">
-    <label>ชื่อหนังสือ</label>
-    <input type="text" name="BookName" value="<%= book.BookName || '' %>" required>
+  <% if (isAdd) { %>
+    <label for="InitialCopies">จำนวนเล่ม (สำเนา) ที่มี</label>
+    <input id="InitialCopies" type="number" name="InitialCopies" min="0" max="50" value="<%= initialCopies %>" required>
+  <% } %>
 
-    <label>สำนักพิมพ์</label>
-    <input type="text" name="Publisher" value="<%= book.Publisher || '' %>" required>
+  <button class="btn" type="submit">บันทึกข้อมูล</button>
+</form>
 
-    <label>ปีพิมพ์</label>
-    <input type="number" name="PublishYear" value="<%= book.PublishYear || '' %>" required>
-
-    <label>หมวดหมู่</label>
-    <select name="CategoryID" required>
-      <% categories.forEach(c => { %>
-        <option value="<%= c.CategoryID %>" <%= c.CategoryID === book.CategoryID ? "selected" : "" %>><%= c.CategoryName %></option>
-      <% }) %>
-    </select>
-
-    <button class="btn" type="submit">บันทึกข้อมูล</button>
-  </form>
-
-</body>
-</html>
+<%- include('partials/footer') %>

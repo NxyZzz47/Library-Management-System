@@ -1,0 +1,34 @@
+<%- include('partials/header', { title: `สำเนาของ ${book.BookName}`, heading: `📦 สำเนาของ "${book.BookName}"`, back: '/books' }) %>
+
+<table>
+  <tr>
+    <th>รหัสสำเนา</th>
+    <th>สถานะ</th>
+    <th>ตำแหน่งชั้นวาง</th>
+    <th>ถูกยืม (ครั้ง)</th>
+    <th>การจัดการ</th>
+  </tr>
+  <% copies.forEach(c => { %>
+    <tr>
+      <td><%= c.CopyID %></td>
+      <td><span class="badge <%= c.BookStatus === 'ว่าง' ? 'badge-ok' : 'badge-warn' %>"><%= c.BookStatus %></span></td>
+      <td><%= c.ShelfLocation || '-' %></td>
+      <td><%= c.BorrowCount %></td>
+      <td>
+        <% if (c.BorrowCount === 0) { %>
+          <%- include('partials/post-button', { action: `/copies/delete/${c.CopyID}`, label: '🗑️ ลบ', confirmText: `ยืนยันการลบสำเนา ${c.CopyID}?` }) %>
+        <% } else { %><span class="muted">มีประวัติ ลบไม่ได้</span><% } %>
+      </td>
+    </tr>
+  <% }) %>
+  <% if (!copies.length) { %><tr><td colspan="5" class="muted">ยังไม่มีสำเนา — เพิ่มด้านล่างเพื่อให้ยืมได้</td></tr><% } %>
+</table>
+
+<form method="POST" action="/books/<%= book.BookID %>/copies">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label for="ShelfLocation">เพิ่มสำเนา · ตำแหน่งชั้นวาง <small class="muted">(ไม่บังคับ)</small></label>
+  <input id="ShelfLocation" type="text" name="ShelfLocation" maxlength="50" placeholder="เช่น A1-03">
+  <button class="btn" type="submit">➕ เพิ่มสำเนา</button>
+</form>
+
+<%- include('partials/footer') %>

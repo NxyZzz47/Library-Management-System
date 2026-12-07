@@ -1,5 +1,5 @@
-function confirmDelete(id) {
-    if (confirm(`Are you sure you want to delete this customer with ID ${id}?`)) {
-        window.location.href = `/customers/delete/${id}`;
-    }
-}
+// Ask before submitting forms marked with data-confirm (delete, return).
+document.addEventListener('submit', (event) => {
+  const message = event.target.dataset.confirm;
+  if (message && !window.confirm(message)) event.preventDefault();
+});

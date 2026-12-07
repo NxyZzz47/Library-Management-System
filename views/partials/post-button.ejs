@@ -1,0 +1,4 @@
+<form method="POST" action="<%= action %>" class="inline"<% if (locals.confirmText) { %> data-confirm="<%= confirmText %>"<% } %>>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <button type="submit" class="<%= locals.buttonClass || 'link-btn' %>"><%= label %></button>
+</form>

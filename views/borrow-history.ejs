@@ -1,41 +1,30 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-  <meta charset="UTF-8">
-  <title>ประวัติการยืม-คืนหนังสือ</title>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
-</head>
-<body>
-
-<div class="navbar">
-  <h1>📜 ประวัติการยืม-คืนทั้งหมด</h1>
-  <div class="nav-links">
-    <a href="/home">หน้าหลัก</a>
-    <a href="/logout">ออกจากระบบ</a>
-  </div>
-</div>
+<%- include('partials/header', { title: 'ประวัติการยืม-คืน', heading: '📜 ประวัติการยืม-คืนทั้งหมด' }) %>
 
 <table>
   <tr>
-    <th>ID</th>
+    <th>เลขที่</th>
     <th>สมาชิก</th>
     <th>หนังสือ</th>
     <th>ยืม</th>
+    <th>ครบกำหนด</th>
     <th>คืน</th>
+    <th>ค่าปรับ (บาท)</th>
   </tr>
-
   <% history.forEach(h => { %>
     <tr>
       <td><%= h.TransactionID %></td>
       <td><%= h.FullName %></td>
-      <td><%= h.BookName %> (Copy: <%= h.CopyID %>)</td>
-      <td><%= h.BorrowDate.toISOString().split('T')[0] %></td>
-      <td><%= h.ReturnDate ? h.ReturnDate.toISOString().split('T')[0] : "ยังไม่คืน" %></td>
+      <td><%= h.BookName %> (สำเนา <%= h.CopyID %>)</td>
+      <td><%= h.BorrowDate %></td>
+      <td><%= h.DueDate %></td>
+      <td>
+        <% if (h.ReturnDate) { %><%= h.ReturnDate %><% if (h.daysLate > 0) { %> <span class="badge badge-warn">ช้า <%= h.daysLate %> วัน</span><% } %>
+        <% } else { %><span class="badge badge-warn">ยังไม่คืน</span><% } %>
+      </td>
+      <td><%= h.ReturnDate ? h.Fine : '-' %></td>
     </tr>
   <% }) %>
-
+  <% if (!history.length) { %><tr><td colspan="7" class="muted">ยังไม่มีประวัติ</td></tr><% } %>
 </table>
 
-</body>
-</html>
+<%- include('partials/footer') %>

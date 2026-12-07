@@ -1,19 +1,4 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-  <meta charset="UTF-8">
-  <title>หนังสือในหมวดหมู่ <%= category.CategoryName %></title>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
-</head>
-<body>
-
-<div class="navbar">
-  <h1>📚 หนังสือในหมวดหมู่: <%= category.CategoryName %></h1>
-  <div class="nav-links">
-    <a href="/categories">ย้อนกลับ</a>
-  </div>
-</div>
+<%- include('partials/header', { title: `หมวดหมู่ ${category.CategoryName}`, heading: `📚 หนังสือในหมวดหมู่: ${category.CategoryName}`, back: '/categories' }) %>
 
 <table>
   <tr>
@@ -22,7 +7,6 @@
     <th>สำนักพิมพ์</th>
     <th>ปีพิมพ์</th>
   </tr>
-
   <% books.forEach(b => { %>
     <tr>
       <td><%= b.BookID %></td>
@@ -31,8 +15,7 @@
       <td><%= b.PublishYear %></td>
     </tr>
   <% }) %>
-
+  <% if (!books.length) { %><tr><td colspan="4" class="muted">ยังไม่มีหนังสือในหมวดนี้</td></tr><% } %>
 </table>
 
-</body>
-</html>
+<%- include('partials/footer') %>

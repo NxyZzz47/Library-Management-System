@@ -1,59 +1,13 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-  <meta charset="UTF-8" />
-  <title>หน้าแรก - ระบบจัดการห้องสมุด</title>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css" />
-</head>
-<body>
+<%- include('partials/header', { title: 'หน้าแรก', heading: '📚 ระบบจัดการห้องสมุด' }) %>
 
-  <!-- Navbar -->
-  <div class="navbar">
-    <h1>📚 ระบบจัดการห้องสมุด</h1>
-    <div class="nav-links">
-      <a href="/logout">Logout</a>
-    </div>
-  </div>
+<section class="menu-container">
+  <a href="/books" class="menu-card"><div class="icon">📚</div><span>จัดการหนังสือ</span></a>
+  <a href="/members" class="menu-card"><div class="icon">👥</div><span>จัดการสมาชิก</span></a>
+  <a href="/borrow" class="menu-card"><div class="icon">📖</div><span>ระบบยืม-คืน</span></a>
+  <a href="/authors" class="menu-card"><div class="icon">🧑‍🎨</div><span>ข้อมูลผู้แต่ง</span></a>
+  <a href="/categories" class="menu-card"><div class="icon">🏷️</div><span>หมวดหมู่หนังสือ</span></a>
+  <a href="/borrow/history" class="menu-card"><div class="icon">📜</div><span>ประวัติการยืมคืน</span></a>
+</section>
 
-  <!-- Main Dashboard Menu -->
-  <section class="menu-container">
-
-    <a href="/books" class="menu-card">
-      <div class="icon">📚</div>
-      <span>จัดการหนังสือ</span>
-    </a>
-
-    <a href="/members" class="menu-card">
-      <div class="icon">👥</div>
-      <span>จัดการสมาชิก</span>
-    </a>
-
-    <a href="/borrow" class="menu-card">
-      <div class="icon">📖</div>
-      <span>ระบบยืม-คืน</span>
-    </a>
-
-    <a href="/authors" class="menu-card">
-      <div class="icon">🧑‍🎨</div>
-      <span>ข้อมูลผู้แต่ง</span>
-    </a>
-
-    <a href="/categories" class="menu-card">
-      <div class="icon">🏷️</div>
-      <span>หมวดหมู่หนังสือ</span>
-    </a>
-
-    <a href="/borrow/history" class="menu-card">
-      <div class="icon">📜</div>
-      <span>ประวัติการยืมคืน</span>
-    </a>
-
-  </section>
-
-  <footer>
-    © <%= new Date().getFullYear() %> Library System. For Staff Only.
-  </footer>
-
-</body>
-</html>
+<footer>© <%= new Date().getFullYear() %> Library System. For Staff Only.</footer>
+<%- include('partials/footer') %>

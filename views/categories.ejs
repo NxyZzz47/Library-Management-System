@@ -1,20 +1,4 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-  <meta charset="UTF-8">
-  <title>หมวดหมู่หนังสือ</title>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
-</head>
-<body>
-
-<div class="navbar">
-  <h1>🏷️ หมวดหมู่หนังสือ</h1>
-  <div class="nav-links">
-    <a href="/home">หน้าหลัก</a>
-    <a href="/logout">ออกจากระบบ</a>
-  </div>
-</div>
+<%- include('partials/header', { title: 'หมวดหมู่หนังสือ', heading: '🏷️ หมวดหมู่หนังสือ' }) %>
 
 <div class="page-header">
   <a href="/categories/add" class="btn">➕ เพิ่มหมวดหมู่</a>
@@ -27,21 +11,19 @@
     <th>จำนวนหนังสือ</th>
     <th>การจัดการ</th>
   </tr>
-
   <% categories.forEach(c => { %>
     <tr>
       <td><%= c.CategoryID %></td>
       <td><%= c.CategoryName %></td>
       <td><%= c.BookCount %></td>
-      <td>
-        <a href="/categories/<%= c.CategoryID %>">📚 ดูหนังสือ</a> |
-        <a href="/categories/edit/<%= c.CategoryID %>">✏️</a> |
-        <a href="/categories/delete/<%= c.CategoryID %>" onclick="return confirm('ยืนยันการลบ?')">🗑️</a>
+      <td class="actions">
+        <a href="/categories/<%= c.CategoryID %>">📚 ดูหนังสือ</a>
+        <a href="/categories/edit/<%= c.CategoryID %>">✏️ แก้ไข</a>
+        <%- include('partials/post-button', { action: `/categories/delete/${c.CategoryID}`, label: '🗑️ ลบ', confirmText: `ยืนยันการลบ "${c.CategoryName}"? (หนังสือในหมวดนี้จะไม่มีหมวดหมู่)` }) %>
       </td>
     </tr>
   <% }) %>
-
+  <% if (!categories.length) { %><tr><td colspan="4" class="muted">ยังไม่มีหมวดหมู่</td></tr><% } %>
 </table>
 
-</body>
-</html>
+<%- include('partials/footer') %>

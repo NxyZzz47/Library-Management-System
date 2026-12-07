@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> - ระบบจัดการห้องสมุด</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+
+<div class="navbar">
+  <h1><%= locals.heading || title %></h1>
+  <div class="nav-links">
+    <% if (locals.back) { %><a href="<%= back %>">ย้อนกลับ</a><% } %>
+    <% if (user) { %>
+      <a href="/home">หน้าหลัก</a>
+      <form method="POST" action="/logout" class="inline">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button type="submit" class="link-btn">ออกจากระบบ</button>
+      </form>
+    <% } %>
+  </div>
+</div>
+
+<% if (flash) { %>
+  <div class="flash flash-<%= flash.type %>"><%= flash.message %></div>
+<% } %>

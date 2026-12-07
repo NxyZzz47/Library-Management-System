@@ -1,50 +1,37 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-  <meta charset="UTF-8">
-  <title>จัดการหนังสือ</title>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
-</head>
-<body>
+<%- include('partials/header', { title: 'จัดการหนังสือ', heading: '📚 จัดการหนังสือ' }) %>
 
-  <div class="navbar">
-    <h1>📚 จัดการหนังสือ</h1>
-    <div class="nav-links">
-      <a href="/home">หน้าหลัก</a>
-      <a href="/logout">ออกจากระบบ</a>
-    </div>
-  </div>
+<div class="page-header">
+  <a href="/books/add" class="btn">➕ เพิ่มหนังสือ</a>
+</div>
 
-  <div class="page-header">
-    <a href="/books/add" class="btn">➕ เพิ่มหนังสือ</a>
-  </div>
-
-  <table>
+<table>
+  <tr>
+    <th>ID</th>
+    <th>ชื่อหนังสือ</th>
+    <th>ผู้แต่ง</th>
+    <th>สำนักพิมพ์</th>
+    <th>ปีพิมพ์</th>
+    <th>หมวดหมู่</th>
+    <th>ว่าง / ทั้งหมด</th>
+    <th>การจัดการ</th>
+  </tr>
+  <% books.forEach(book => { %>
     <tr>
-      <th>ID</th>
-      <th>ชื่อหนังสือ</th>
-      <th>สำนักพิมพ์</th>
-      <th>ปีพิมพ์</th>
-      <th>หมวดหมู่</th>
-      <th>การจัดการ</th>
+      <td><%= book.BookID %></td>
+      <td><%= book.BookName %></td>
+      <td><%= book.Authors || '-' %></td>
+      <td><%= book.Publisher %></td>
+      <td><%= book.PublishYear %></td>
+      <td><%= book.CategoryName || '-' %></td>
+      <td><%= book.AvailableCount %> / <%= book.CopyCount %></td>
+      <td class="actions">
+        <a href="/books/<%= book.BookID %>/copies">📦 สำเนา</a>
+        <a href="/books/edit/<%= book.BookID %>">✏️ แก้ไข</a>
+        <%- include('partials/post-button', { action: `/books/delete/${book.BookID}`, label: '🗑️ ลบ', confirmText: `ยืนยันการลบ "${book.BookName}"?` }) %>
+      </td>
     </tr>
+  <% }) %>
+  <% if (!books.length) { %><tr><td colspan="8" class="muted">ยังไม่มีหนังสือ</td></tr><% } %>
+</table>
 
-    <% books.forEach(book => { %>
-      <tr>
-        <td><%= book.BookID %></td>
-        <td><%= book.BookName %></td>
-        <td><%= book.Publisher %></td>
-        <td><%= book.PublishYear %></td>
-        <td><%= book.CategoryName %></td>
-        <td>
-          <a href="/books/edit/<%= book.BookID %>">✏️ แก้ไข</a> |
-          <a href="/books/delete/<%= book.BookID %>" onclick="return confirm('ยืนยันการลบ?')">🗑️ ลบ</a>
-        </td>
-      </tr>
-    <% }) %>
-
-  </table>
-
-</body>
-</html>
+<%- include('partials/footer') %>
